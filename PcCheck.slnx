@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Diagnostics.Core/Diagnostics.Core.csproj" />
+    <Project Path="src/Diagnostics.Windows/Diagnostics.Windows.csproj" />
+    <Project Path="src/PcCheck.Cli/PcCheck.Cli.csproj" />
+  </Folder>
+</Solution>
