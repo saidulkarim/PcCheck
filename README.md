@@ -2,6 +2,10 @@
 
 A Windows command-line utility for quick PC hardware and system checks. It displays system information, runs automatic diagnostics, guides you through interactive display/keyboard/pointer checks, and calculates a weighted overall score.
 
+## Download
+
+[Download the latest release](https://github.com/saidulkarim/PcCheck/releases) (currently **v1.0.1 pre-release**). Choose the executable that matches the target PC's architecture.
+
 ## Features
 
 - **System information:** computer model, motherboard, BIOS version and serial number, graphics adapters and display resolution, and Windows version.
