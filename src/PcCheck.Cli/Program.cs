@@ -29,7 +29,7 @@ foreach (var (k, v) in SystemInfo.Collect()) info.AddRow(Markup.Escape(k), Marku
 AnsiConsole.Write(info);
 
 // ---- Run all tests automatically ----
-IDiagnosticTest[] tests = { new StorageTest(), new RamTest(), new CpuTest(), new BatteryTest() };
+IDiagnosticTest[] tests = { new StorageTest(), new RamTest(), new CpuTest(), new BatteryTest(), new WifiTest(), new HardwareConsistencyTest() };
 var results = new List<TestResult>();
 
 await AnsiConsole.Progress().StartAsync(async ctx =>
@@ -45,7 +45,7 @@ await AnsiConsole.Progress().StartAsync(async ctx =>
 });
 
 // ---- Run interactive checks ----
-IDiagnosticTest[] interactiveTests = { new DisplayTest(), new KeyboardTest(), new PointerTest() };
+IDiagnosticTest[] interactiveTests = { new CameraTest(), new DisplayTest(), new KeyboardTest(), new AudioTest(), new PointerTest(), new StorageCapacityTest() };
 foreach (var t in interactiveTests)
 {
     AnsiConsole.MarkupLine($"\n[bold]Interactive test: {Markup.Escape(t.Name)}[/]");
@@ -60,7 +60,9 @@ foreach (var r in results)
 {
     string score = r.Skipped
         ? "[grey]N/A[/]"
-        : $"[bold {MarkupColor(r.Score)}]{r.Score}/100[/]";
+        : r.Weight == 0
+            ? "[blue]INFO[/]"
+            : $"[bold {MarkupColor(r.Score)}]{r.Score}/100[/]";
     table.AddRow(Markup.Escape(r.Name), score, Markup.Escape(r.Details));
 }
 AnsiConsole.Write(table);
