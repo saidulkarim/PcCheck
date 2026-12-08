@@ -15,7 +15,7 @@ static Color BorderColor(int s) => Scoring.Band(s) switch
     _ => Color.Red
 };
 
-AnsiConsole.Write(new FigletText("PC Check").Color(Color.Aqua));
+AnsiConsole.Write(new FigletText("bHiVE PC Checker").Color(Color.Aqua));
 
 using (var id = WindowsIdentity.GetCurrent())
 {
